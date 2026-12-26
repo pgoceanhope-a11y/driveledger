@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DriveLedger</title><meta name="theme-color" content="#0f3d3e">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--ink:#14302f;--deep:#0f3d3e;--bg:#eef3f1;--card:#fff;--amber:#ffc247;--line:#cfddd9;--red:#b23a3a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header,main{max-width:620px;margin:auto;padding:14px}header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:20px;margin:0}h2{font-size:16px;margin:22px 0 8px}[hidden]{display:none!important}
+input,select,button{font:inherit;border-radius:8px;border:1px solid var(--line);padding:11px;background:var(--card);color:var(--ink)}
+input{width:100%}label{display:block;font-size:13px;margin-bottom:10px}
+button{cursor:pointer}.main{background:var(--deep);color:#fff;border:0;width:100%;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.meter{background:var(--deep);color:var(--amber);padding:18px;border-radius:14px;text-align:right}
+.meter b{display:block;font-size:38px;font-variant-numeric:tabular-nums}.meter.neg b{color:#ff9b8f}
+nav{display:flex;gap:6px;margin-bottom:14px}nav button{flex:1}nav .on{background:var(--amber);border-color:var(--amber);font-weight:700}
+.row{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row small{display:block;opacity:.75}.row button{padding:4px 9px;font-size:13px}.del{color:var(--red)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#status{font-size:13px;margin:10px 0}
+</style></head><body>
+<header><h1>DriveLedger</h1><select id="lang" aria-label="Language"><option value="0">English</option><option value="1">中文</option><option value="2">Melayu</option></select></header>
+<main>
+<section id="gate" hidden>
+<label><span data-t="email"></span><input id="email" type="email" autocomplete="email"></label>
+<label><span data-t="pass"></span><input id="pass" type="password" autocomplete="current-password"></label>
+<button class="main" id="login" data-t="login"></button>
+<div class="acts"><button id="signup" data-t="signup"></button><button id="forgot" data-t="forgot"></button></div>
+</section>
+<div id="app" hidden>
+<label><span data-t="month"></span><input id="month" type="month"></label>
+<div class="meter" id="meter"><span data-t="left"></span><b id="net"></b></div>
+<div id="status" role="status"></div>
+<nav><button data-tab="daily" data-t="daily" class="on"></button><button data-tab="report" data-t="report"></button><button data-tab="costs" data-t="costs"></button></nav>
+<section id="daily">
+<label><span data-t="date"></span><input id="date" type="date"></label>
+<div class="two">
+<label><span data-t="income"></span><input id="income" type="number" inputmode="decimal" min="0" step=".01"></label>
+<label><span data-t="fuel"></span><input id="fuel" type="number" inputmode="decimal" min="0" step=".01"></label>
+<label><span data-t="other"></span><input id="other" type="number" inputmode="decimal" min="0" step=".01"></label>
+<label><span data-t="note"></span><input id="note" maxlength="80"></label></div>
+<button class="main" id="save" data-t="save"></button><div id="list"></div></section>
+<section id="report" hidden><div id="summary"></div>
+<div class="acts"><button id="csv" data-t="csv"></button><button id="backup" data-t="backup"></button><button id="restore" data-t="restore"></button><button id="sync" data-t="sync"></button><button id="logout" data-t="logout"></button></div>
+<input id="file" type="file" accept=".json" hidden></section>
+<section id="costs" hidden><p data-t="hint"></p>
+<label>EPF (RM)<input id="epf" type="number" min="0"></label>
+<label><span data-t="loan"></span><input id="loan" type="number" min="0"></label>
+<label><span data-t="home"></span><input id="home" type="number" min="0"></label>
+<label><span data-t="personal"></span><input id="personal" type="number" min="0"></label>
+<label><span data-t="reserve"></span><input id="reserve" type="number" min="0" max="100"></label>
+<button class="main" id="saveCosts" data-t="save"></button></section>
+</div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script><script src="app.js"></script></body></html>
